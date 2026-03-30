@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../vendor/livewire/livewire/src/Features/SupportPagination/views/*.blade.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/**/*.php';
+
+@theme {
+    --font-sans: 'Droid Arabic Kufi', 'Cairo', 'Tajawal', 'Noto Kufi Arabic', sans-serif;
+    --color-primary: #32373c;
+    --color-accent: #e6b746;
+    --color-danger: #cf2e2e;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        color: #1f2937;
+    }
+}
+
+@layer components {
+    .admin-body {
+        background-color: #f5f2eb;
+    }
+
+    .admin-input {
+        @apply w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-amber-400 focus:ring-4 focus:ring-amber-100;
+    }
+
+    .admin-label {
+        @apply text-sm font-extrabold text-primary;
+    }
+
+    .admin-button-primary {
+        @apply inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .admin-button-secondary {
+        @apply inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-primary shadow-sm transition hover:border-accent hover:text-accent;
+    }
+
+    .admin-nav-link {
+        @apply rounded-2xl px-4 py-2 text-sm font-bold text-slate-200 transition hover:bg-white/10 hover:text-white;
+    }
+
+    .admin-nav-link-active {
+        @apply bg-accent text-slate-950 shadow-sm;
+    }
+
+    .admin-info-item {
+        @apply rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4;
+    }
+
+    .admin-info-item span {
+        @apply block text-xs font-bold text-slate-500;
+    }
+
+    .admin-info-item strong {
+        @apply mt-2 block text-base font-extrabold text-primary;
+    }
+
+    .admin-alert {
+        @apply rounded-2xl border px-4 py-4 shadow-sm;
+    }
+
+    .admin-alert-success {
+        @apply border-emerald-200 bg-emerald-50 text-emerald-800;
+    }
+
+    .admin-alert-error {
+        @apply border-red-200 bg-red-50 text-red-800;
+    }
+
+    .admin-alert-warning {
+        @apply border-amber-200 bg-amber-50 text-amber-900;
+    }
+
+    .admin-table-wrap {
+        @apply overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-900/5;
+    }
+
+    .admin-table thead {
+        @apply bg-primary text-right text-white;
+    }
+
+    .admin-table th {
+        @apply px-4 py-3 text-sm font-extrabold;
+    }
+
+    .admin-table td {
+        @apply px-4 py-4 align-top;
+    }
+
+    .admin-table tbody tr {
+        @apply border-t border-slate-100 transition hover:bg-amber-50/40;
+    }
+
+    .admin-warning-card {
+        @apply rounded-2xl border border-amber-200 bg-amber-50 px-4 py-4 text-sm leading-7 text-amber-900;
+    }
+}
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
